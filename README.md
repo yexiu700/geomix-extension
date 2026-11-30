@@ -35,6 +35,7 @@
 | `ZHIHU_EXT` | **知乎** | `zhuanlan.zhihu.com/write`、`p/<id>/edit`、`zhihu.com/question/<id>` | 写入专栏文章 / 问题回答草稿（Draft.js）与本地转存配图 |
 | `TOUTIAO_EXT` | **今日头条** | `mp.toutiao.com/profile_v4/graphic/publish`、`.../edit` | 写入头条号图文草稿与本地转存配图 |
 | `SMZDM_EXT` | **什么值得买** | `post.smzdm.com/tougao/`、`post.smzdm.com/edit/<id>` | 自动跳转/复用 `/edit/<id>` 编辑页并写入 Vue + TipTap 草稿区 |
+| `XIAOHONGSHU_EXT` | **小红书** | `creator.xiaohongshu.com/publish/publish`、`.../publish/update/<id>` | 写入小红书图文笔记标题/正文（Quill / TipTap）、本地转存配图并触发安全暂存草稿 |
 
 ## 核心安全原则（不可妥协）
 

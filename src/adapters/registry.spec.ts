@@ -15,6 +15,7 @@ import {
 import { smzdmAdapter } from './smzdm/smzdm.adapter';
 import { toutiaoAdapter } from './toutiao/toutiao.adapter';
 import type { DraftInjectReport, PlatformDraftAdapter } from './types';
+import { xiaohongshuAdapter } from './xiaohongshu/xiaohongshu.adapter';
 import { zhihuAdapter } from './zhihu/zhihu.adapter';
 
 function makeMockAdapter(
@@ -44,23 +45,35 @@ describe('adapters/registry', () => {
     resetDefaultAdapters();
   });
 
-  it('registers all 3 platform adapters by default on module load', () => {
-    expect(DEFAULT_ADAPTERS).toEqual([zhihuAdapter, toutiaoAdapter, smzdmAdapter]);
-    expect(listAdapters()).toEqual([zhihuAdapter, toutiaoAdapter, smzdmAdapter]);
+  it('registers all 4 platform adapters by default on module load', () => {
+    expect(DEFAULT_ADAPTERS).toEqual([
+      zhihuAdapter,
+      toutiaoAdapter,
+      smzdmAdapter,
+      xiaohongshuAdapter,
+    ]);
+    expect(listAdapters()).toEqual([
+      zhihuAdapter,
+      toutiaoAdapter,
+      smzdmAdapter,
+      xiaohongshuAdapter,
+    ]);
     expect(getAdapterByProvider('ZHIHU_EXT')).toBe(zhihuAdapter);
     expect(getAdapterByProvider('TOUTIAO_EXT')).toBe(toutiaoAdapter);
     expect(getAdapterByProvider('SMZDM_EXT')).toBe(smzdmAdapter);
+    expect(getAdapterByProvider('XIAOHONGSHU_EXT')).toBe(xiaohongshuAdapter);
   });
 
-  it('defines canonical default editor entry URLs for all 3 platforms', () => {
+  it('defines canonical default editor entry URLs for all 4 platforms', () => {
     expect(PROVIDER_EDITOR_ENTRY_URLS).toEqual({
       ZHIHU_EXT: 'https://zhuanlan.zhihu.com/write',
       TOUTIAO_EXT: 'https://mp.toutiao.com/profile_v4/graphic/publish',
       SMZDM_EXT: 'https://post.smzdm.com/tougao/',
+      XIAOHONGSHU_EXT: 'https://creator.xiaohongshu.com/publish/publish',
     });
   });
 
-  it('resolves all 3 default adapters by editor, secondary edit, and published URLs', () => {
+  it('resolves all 4 default adapters by editor, secondary edit, and published URLs', () => {
     // Zhihu: editor, draft edit, question answer, published article & answer
     expect(getAdapterByUrl('https://zhuanlan.zhihu.com/write')).toBe(zhihuAdapter);
     expect(getAdapterByUrl('https://zhuanlan.zhihu.com/p/123456/edit')).toBe(zhihuAdapter);
@@ -102,6 +115,23 @@ describe('adapters/registry', () => {
     expect(getAdapterByUrl('https://post.smzdm.com/edit/anvm0rv7')).toBe(smzdmAdapter);
     expect(getAdapterByUrl('https://post.smzdm.com/edit/anvm0rv7/')).toBe(smzdmAdapter);
     expect(getAdapterByUrl('https://post.smzdm.com/p/aB12cD34')).toBe(smzdmAdapter);
+
+    // Xiaohongshu: creator publish/update editor & published note URLs
+    expect(getAdapterByUrl('https://creator.xiaohongshu.com/publish/publish')).toBe(
+      xiaohongshuAdapter,
+    );
+    expect(
+      getAdapterByUrl('https://creator.xiaohongshu.com/publish/publish?from=menu&target=image'),
+    ).toBe(xiaohongshuAdapter);
+    expect(
+      getAdapterByUrl('https://creator.xiaohongshu.com/publish/update/65a1b2c3000000001e02a3b4'),
+    ).toBe(xiaohongshuAdapter);
+    expect(
+      getAdapterByUrl('https://www.xiaohongshu.com/explore/65a1b2c3000000001e02a3b4'),
+    ).toBe(xiaohongshuAdapter);
+    expect(
+      getAdapterByUrl('https://www.xiaohongshu.com/discovery/item/65a1b2c3000000001e02a3b4'),
+    ).toBe(xiaohongshuAdapter);
   });
 
   it('supports clearAdapters, registerDefaultAdapters, and resetDefaultAdapters cleanly', () => {
@@ -112,14 +142,24 @@ describe('adapters/registry', () => {
     expect(getEditorEntryUrl('ZHIHU_EXT')).toBe(PROVIDER_EDITOR_ENTRY_URLS.ZHIHU_EXT);
 
     registerDefaultAdapters();
-    expect(listAdapters()).toEqual([zhihuAdapter, toutiaoAdapter, smzdmAdapter]);
+    expect(listAdapters()).toEqual([
+      zhihuAdapter,
+      toutiaoAdapter,
+      smzdmAdapter,
+      xiaohongshuAdapter,
+    ]);
 
     const customZhihu = makeMockAdapter('ZHIHU_EXT', { displayName: '自定义知乎' });
     registerAdapter(customZhihu);
     expect(getAdapterByProvider('ZHIHU_EXT')).toBe(customZhihu);
 
     resetDefaultAdapters();
-    expect(listAdapters()).toEqual([zhihuAdapter, toutiaoAdapter, smzdmAdapter]);
+    expect(listAdapters()).toEqual([
+      zhihuAdapter,
+      toutiaoAdapter,
+      smzdmAdapter,
+      xiaohongshuAdapter,
+    ]);
     expect(getAdapterByProvider('ZHIHU_EXT')).toBe(zhihuAdapter);
   });
 

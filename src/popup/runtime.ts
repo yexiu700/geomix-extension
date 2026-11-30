@@ -12,6 +12,7 @@ export const PROVIDER_DISPLAY_LABELS: Record<ExtensionProviderKey, string> = {
   ZHIHU_EXT: '知乎',
   TOUTIAO_EXT: '今日头条',
   SMZDM_EXT: '什么值得买',
+  XIAOHONGSHU_EXT: '小红书',
 };
 
 export const TASK_STATUS_LABELS: Record<ExtensionTaskStatus, string> = {

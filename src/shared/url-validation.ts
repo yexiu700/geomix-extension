@@ -1,4 +1,9 @@
-export const EXTENSION_PROVIDER_KEYS = ['ZHIHU_EXT', 'TOUTIAO_EXT', 'SMZDM_EXT'] as const;
+export const EXTENSION_PROVIDER_KEYS = [
+  'ZHIHU_EXT',
+  'TOUTIAO_EXT',
+  'SMZDM_EXT',
+  'XIAOHONGSHU_EXT',
+] as const;
 export type ExtensionProviderKey = (typeof EXTENSION_PROVIDER_KEYS)[number];
 
 export const MAX_URL_LENGTH = 2048;
@@ -13,6 +18,10 @@ export const PUBLISHED_URL_PATTERNS: Record<ExtensionProviderKey, readonly RegEx
     /^https:\/\/www\.toutiao\.com\/i\d+\/?$/,
   ],
   SMZDM_EXT: [/^https:\/\/post\.smzdm\.com\/p\/[a-zA-Z0-9]+\/?$/],
+  XIAOHONGSHU_EXT: [
+    /^https:\/\/www\.xiaohongshu\.com\/explore\/[a-zA-Z0-9]{16,32}\/?$/,
+    /^https:\/\/www\.xiaohongshu\.com\/discovery\/item\/[a-zA-Z0-9]{16,32}\/?$/,
+  ],
 };
 
 export const ZHIHU_QUESTION_URL_PATTERN = /^https:\/\/www\.zhihu\.com\/question\/\d+\/?$/;
@@ -23,6 +32,8 @@ export const ALLOWED_PLATFORM_ORIGINS: ReadonlySet<string> = new Set([
   'https://mp.toutiao.com',
   'https://www.toutiao.com',
   'https://post.smzdm.com',
+  'https://creator.xiaohongshu.com',
+  'https://www.xiaohongshu.com',
 ]);
 
 const FORBIDDEN_HOST_SUFFIXES = [

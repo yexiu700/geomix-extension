@@ -33,6 +33,8 @@ const EXPECTED_HOST_PERMISSIONS = [
   'https://mp.toutiao.com/*',
   'https://www.toutiao.com/*',
   'https://post.smzdm.com/*',
+  'https://creator.xiaohongshu.com/*',
+  'https://www.xiaohongshu.com/*',
 ] as const;
 const EXPECTED_OPTIONAL_HOST_PERMISSIONS = ['https://*/*'] as const;
 
@@ -288,18 +290,20 @@ describe('manifest & MV3 security redlines (F18)', () => {
       }
     });
 
-    it('bundles all 3 wired adapters into IIFE dist/content.js and Bridge v1 endpoints into dist/background.js without cookie access', () => {
+    it('bundles all 4 wired adapters into IIFE dist/content.js and Bridge v1 endpoints into dist/background.js without cookie access', () => {
       const contentJs = readFileSync(resolve(DIST_DIR, 'content.js'), 'utf8');
       const backgroundJs = readFileSync(resolve(DIST_DIR, 'background.js'), 'utf8');
 
-      // All 3 wired adapters present in content.js
+      // All 4 wired adapters present in content.js
       for (const marker of [
         'ZHIHU_EXT',
         'TOUTIAO_EXT',
         'SMZDM_EXT',
+        'XIAOHONGSHU_EXT',
         'https://zhuanlan.zhihu.com/write',
         'https://mp.toutiao.com/profile_v4/graphic/publish',
         'https://post.smzdm.com/tougao/',
+        'https://creator.xiaohongshu.com/publish/publish',
       ]) {
         expect(contentJs, `dist/content.js missing ${marker}`).toContain(marker);
       }
@@ -486,10 +490,14 @@ describe('manifest & MV3 security redlines (F18)', () => {
       const smzdmClicks = clickCalls.filter(
         (c) => c.relPath === 'src/adapters/smzdm/smzdm.adapter.ts',
       );
+      const xiaohongshuClicks = clickCalls.filter(
+        (c) => c.relPath === 'src/adapters/xiaohongshu/xiaohongshu.adapter.ts',
+      );
       const otherClicks = clickCalls.filter(
         (c) =>
           c.relPath !== 'src/adapters/toutiao/toutiao.adapter.ts' &&
-          c.relPath !== 'src/adapters/smzdm/smzdm.adapter.ts',
+          c.relPath !== 'src/adapters/smzdm/smzdm.adapter.ts' &&
+          c.relPath !== 'src/adapters/xiaohongshu/xiaohongshu.adapter.ts',
       );
 
       expect(zhihuClicks).toEqual([]);
@@ -513,6 +521,18 @@ describe('manifest & MV3 security redlines (F18)', () => {
       );
       expect(smzdmSource).toContain('const draftButton = findDraftSaveButton(doc);');
       expect(smzdmSource).toContain('if (draftButton && !bodyEditor.contains(draftButton))');
+
+      // Xiaohongshu: exact 1 safe draft-save button click guarded by findSafeDraftSaveButton & non-editor containment
+      expect(xiaohongshuClicks).toHaveLength(1);
+      expect(xiaohongshuClicks[0]?.receiver).toBe('safeDraftButton');
+      const xiaohongshuSource = readFileSync(
+        resolve(REPO_ROOT, 'src/adapters/xiaohongshu/xiaohongshu.adapter.ts'),
+        'utf8',
+      );
+      expect(xiaohongshuSource).toContain('const safeDraftButton = findSafeDraftSaveButton(doc);');
+      expect(xiaohongshuSource).toContain(
+        'if (safeDraftButton && !editorElement.contains(safeDraftButton))',
+      );
     });
 
     it('enforces token/storage isolation in content & adapters, network isolation to background, and zero wildcard permissions', () => {

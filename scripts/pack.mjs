@@ -15,6 +15,8 @@ const ALLOWED_HOST_PERMISSIONS = [
   'https://mp.toutiao.com/*',
   'https://www.toutiao.com/*',
   'https://post.smzdm.com/*',
+  'https://creator.xiaohongshu.com/*',
+  'https://www.xiaohongshu.com/*',
 ];
 const ALLOWED_HOST_PERMISSIONS_SET = new Set(ALLOWED_HOST_PERMISSIONS);
 
