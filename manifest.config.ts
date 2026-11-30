@@ -6,6 +6,8 @@ export const PLATFORM_HOST_PERMISSIONS = [
   'https://mp.toutiao.com/*',
   'https://www.toutiao.com/*',
   'https://post.smzdm.com/*',
+  'https://creator.xiaohongshu.com/*',
+  'https://www.xiaohongshu.com/*',
 ] as const;
 
 export const OPTIONAL_HOST_PERMISSIONS = ['https://*/*'] as const;
@@ -29,7 +31,7 @@ export function buildManifest(version: string): chrome.runtime.ManifestV3 {
     short_name: 'GeoMix',
     version: normalizedVersion,
     description:
-      '将 GeoMix L2 渠道变体在本地已登录浏览器中一键写入知乎、今日头条、什么值得买草稿箱，并在人工发布后回传公网 URL。',
+      '将 GeoMix L2 渠道变体在本地已登录浏览器中一键写入知乎、今日头条、什么值得买、小红书草稿箱，并在人工发布后回传公网 URL。',
     icons: { ...EXTENSION_ICONS },
     permissions: [...ALLOWED_PERMISSIONS],
     host_permissions: [...PLATFORM_HOST_PERMISSIONS],

@@ -395,6 +395,7 @@ const PROVIDER_ALLOWED_ORIGINS: Record<ExtensionProviderKey, ReadonlySet<string>
   ZHIHU_EXT: new Set(['https://zhuanlan.zhihu.com', 'https://www.zhihu.com']),
   TOUTIAO_EXT: new Set(['https://mp.toutiao.com', 'https://www.toutiao.com']),
   SMZDM_EXT: new Set(['https://post.smzdm.com']),
+  XIAOHONGSHU_EXT: new Set(['https://creator.xiaohongshu.com', 'https://www.xiaohongshu.com']),
 };
 
 export function createTabUpdatedHandler(deps?: {

@@ -96,6 +96,7 @@ export function TaskQueueView({
             <option value="ZHIHU_EXT">{PROVIDER_DISPLAY_LABELS.ZHIHU_EXT}</option>
             <option value="TOUTIAO_EXT">{PROVIDER_DISPLAY_LABELS.TOUTIAO_EXT}</option>
             <option value="SMZDM_EXT">{PROVIDER_DISPLAY_LABELS.SMZDM_EXT}</option>
+            <option value="XIAOHONGSHU_EXT">{PROVIDER_DISPLAY_LABELS.XIAOHONGSHU_EXT}</option>
           </select>
         </div>
 

@@ -279,6 +279,31 @@ describe('url-validation', () => {
         provider: 'SMZDM_EXT',
         normalizedUrl: 'https://post.smzdm.com/p/a1B2c3D4',
       });
+      expect(
+        detectProviderPublishedUrl(
+          'https://www.xiaohongshu.com/explore/65a1b2c3000000001e02a3b4?xsec_token=abc',
+        ),
+      ).toEqual({
+        ok: true,
+        provider: 'XIAOHONGSHU_EXT',
+        normalizedUrl: 'https://www.xiaohongshu.com/explore/65a1b2c3000000001e02a3b4',
+      });
+      expect(
+        validatePublishedUrl(
+          'XIAOHONGSHU_EXT',
+          'https://www.xiaohongshu.com/discovery/item/65a1b2c3000000001e02a3b4/',
+        ),
+      ).toEqual({
+        ok: true,
+        provider: 'XIAOHONGSHU_EXT',
+        normalizedUrl: 'https://www.xiaohongshu.com/discovery/item/65a1b2c3000000001e02a3b4',
+      });
+      expect(
+        validatePublishedUrl(
+          'XIAOHONGSHU_EXT',
+          'https://creator.xiaohongshu.com/publish/publish',
+        ).ok,
+      ).toBe(false);
       expect(detectProviderPublishedUrl('https://unknown.example.com/p/123').ok).toBe(false);
 
       expect(isCanonicalPublishedUrl('https://zhuanlan.zhihu.com/p/123456789', 'ZHIHU_EXT')).toBe(
@@ -287,6 +312,12 @@ describe('url-validation', () => {
       expect(isCanonicalPublishedUrl('https://zhuanlan.zhihu.com/p/123456789/', 'ZHIHU_EXT')).toBe(
         true,
       );
+      expect(
+        isCanonicalPublishedUrl(
+          'https://www.xiaohongshu.com/explore/65a1b2c3000000001e02a3b4',
+          'XIAOHONGSHU_EXT',
+        ),
+      ).toBe(true);
 
       const nonCanonicalCandidates = [
         'https://zhuanlan.zhihu.com/p/123456789?utm_source=demo',
@@ -302,6 +333,7 @@ describe('url-validation', () => {
         'https://zhuanlan.zhihu.com/p/123456789/edit/%2e%2e',
         'https://zhuanlan.zhihu.com/p/123456789/edit',
         'https://zhuanlan.zhihu.com/p/123456789//',
+        'https://www.xiaohongshu.com/explore/65a1b2c3000000001e02a3b4?xsec_token=abc',
       ];
       for (const candidate of nonCanonicalCandidates) {
         expect(isCanonicalPublishedUrl(candidate), candidate).toBe(false);
@@ -332,14 +364,16 @@ describe('url-validation', () => {
   });
 
   describe('ALLOWED_PLATFORM_ORIGINS & isAllowedPlatformSenderUrl', () => {
-    it('accepts strictly the 5 manifest platform HTTPS origins with default port', () => {
-      expect(ALLOWED_PLATFORM_ORIGINS.size).toBe(5);
+    it('accepts strictly the 7 manifest platform HTTPS origins with default port', () => {
+      expect(ALLOWED_PLATFORM_ORIGINS.size).toBe(7);
       const allowedUrls = [
         'https://zhuanlan.zhihu.com/write',
         'https://www.zhihu.com/question/123456',
         'https://mp.toutiao.com/profile_v4/graphic/publish',
         'https://www.toutiao.com/article/7123456789012345678',
         'https://post.smzdm.com/tougao/',
+        'https://creator.xiaohongshu.com/publish/publish',
+        'https://www.xiaohongshu.com/explore/65a1b2c3000000001e02a3b4',
       ];
       for (const candidate of allowedUrls) {
         expect(isAllowedPlatformSenderUrl(candidate), candidate).toBe(true);
